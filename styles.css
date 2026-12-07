@@ -209,6 +209,35 @@ td .lk{border:0;background:none;padding:0;font-weight:600;text-align:left;color:
 
 
 /* ---------- written-answer drill ---------- */
+.figs{margin:40px 0 0}
+.figs h3{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline}
+.figs h3 .muted{font-weight:400;font-size:13.5px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.fgrid figure{margin:0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--card);display:flex;flex-direction:column}
+.fimg{display:flex;align-items:center;justify-content:center;border:0;padding:12px;background:#fff;height:210px;width:100%;cursor:zoom-in}
+.fimg img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block}
+.fimg:hover img{transform:scale(1.02)}.fimg img{transition:transform .2s}
+.fgrid figcaption{padding:12px 14px 14px;font-size:14.5px;line-height:1.6;border-top:1px solid var(--line)}
+.fsrc{display:block;color:var(--mut);font:500 12.5px/1.6 var(--fd);margin-top:4px}
+.fsrc a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.sref{margin:20px 0 0;background:var(--bg2);border-radius:var(--r);padding:18px 22px}
+.sref h4{margin:0 0 8px;font-size:15.5px}
+.sref ul{list-style:none;margin:0;padding:0}
+.sref li{display:flex;gap:12px;padding:6px 0;border-top:1px solid var(--line);font-size:14.5px;line-height:1.6}
+.sref li:first-child{border-top:0}
+.sref li b{font:600 13px/1.75 var(--fd);color:var(--cc);flex:none;min-width:84px}
+.slocal{margin:16px 0 0}
+.slocal summary{cursor:pointer;font-weight:600;font-size:15px;padding:6px 0}
+.slocal summary .muted{font-weight:400;font-size:13px}
+.slocal .fgrid{margin-top:12px}
+.figdlg{border:0;border-radius:var(--r);padding:0;width:min(1200px,96vw);max-height:94vh;background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.figdlg::backdrop{background:rgba(10,14,20,.72)}
+.figdlg[open]{display:flex;flex-direction:column}
+.fbar{display:flex;gap:8px;justify-content:flex-end;padding:12px 14px;border-bottom:1px solid var(--line)}
+.fbar #figClose{margin-left:8px}
+.fbox{background:#fff;display:flex;justify-content:center;align-items:center;padding:16px;overflow:auto;flex:1;min-height:0}
+.fbox img{max-width:100%;max-height:calc(94vh - 200px);width:auto;height:auto;object-fit:contain}
+.fcap{margin:0;padding:14px 18px 18px;font-size:15px;line-height:1.65}
 .sa{margin:40px 0 0;border:1px solid var(--line);border-radius:var(--r);padding:22px 24px}
 .sa h4{margin:0 0 10px;font-size:16px;display:flex;gap:10px;flex-wrap:wrap;align-items:baseline}
 .sa h4 .muted{font-weight:400;font-size:13.5px}

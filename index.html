@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>유전체학 기말 튜터</title>
-<meta name="description" content="Introduction to Genomics W9–W15 기말 대비: 전체 연결 지도, 단원별 학습, 암기 카드, 퀴즈, 오답 노트">
+<meta name="description" content="Introduction to Genomics W9–W15 기말 대비: 전체 연결 지도, 단원별 학습과 강의 그림, 암기 카드, 퀴즈, 오답 노트">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1216" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -39,11 +39,19 @@
   <section id="v-notes" hidden></section>
 </main>
 <div class="toast" id="toast" role="status" hidden></div>
+<dialog id="figdlg" class="figdlg" aria-label="강의 그림">
+  <div class="fbar"><button class="btn sm" id="figPrev" aria-label="이전 그림">←</button><button class="btn sm" id="figNext" aria-label="다음 그림">→</button><button class="btn sm" id="figClose" aria-label="닫기">닫기</button></div>
+  <div class="fbox"><img id="figImg" alt=""></div>
+  <p class="fcap" id="figCap"></p>
+</dialog>
 <input type="file" id="restoreIn" accept="application/json,.json" hidden>
 <script src="content.js"></script>
 <script src="content2.js"></script>
 <script src="cards.js"></script>
 <script src="quiz.js"></script>
+<script src="figs.js"></script>
+<script src="open.js"></script>
+<script src="figs-local.js" onerror="this.remove()"></script>
 <script src="app.js"></script>
 <script>
 if ("serviceWorker" in navigator && location.protocol === "https:" && !/claude|usercontent/.test(location.hostname)) {

@@ -224,6 +224,7 @@ function renderStudy() {
      ${s.flow ? `<h3>흐름</h3><div class="flow">${s.flow.map(f => `<span class="s">${fmt(f)}</span>`).join("")}</div>` : ""}
      <h3>핵심 정리</h3><ul class="pts">${s.pts.map(p => `<li>${fmt(p)}</li>`).join("")}</ul>
      ${tbl}
+     ${figsHTML(s.id)}
      ${s.trap ? `<div class="trap"><h4>시험 포인트 · 헷갈리는 곳</h4><ul>${s.trap.map(t => `<li>${fmt(t)}</li>`).join("")}</ul></div>` : ""}
      ${s.sa ? `<div class="sa"><h4>서술형 대비 <span class="muted">먼저 답을 떠올려 본 뒤 열어 보세요</span></h4>${s.sa.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${fmt(a)}</p></details>`).join("")}</div>` : ""}
      ${ls.length ? `<div class="links"><h4>다른 섹션과의 연결</h4><ul class="cx">${ls.map(l => { const o = SEC[l.o]; return `<li><button data-go="${o.id}" style="${cc(o.ch)}"><span class="chtag">${l.d} ${tg(o.ch)} ${esc(o.s)}</span><span class="why">${esc(l.w)}</span></button></li>`; }).join("")}</ul></div>` : ""}
@@ -237,6 +238,50 @@ function renderStudy() {
   $("#secSel").addEventListener("change", e => go(e.target.value));
   $("#doneBtn").addEventListener("click", () => { D.done = done ? D.done.filter(x => x !== s.id) : [...D.done, s.id]; save(); renderStudy(); });
 }
+
+/* ============ FIGURES ============
+   OPENFIGS (open.js): openly licensed figures from Wikimedia Commons, shown everywhere with credits.
+   FIGS (figs.js): which lecture-slide figures to look at (page + caption). The slide crops themselves (figs/)
+   are local-only and appear only when figs-local.js sets SLIDE_IMG. */
+const slideOn = () => typeof SLIDE_IMG !== "undefined" && SLIDE_IMG;
+const figList = (k, id) => k === "o" ? ((typeof OPENFIGS !== "undefined" && OPENFIGS[id]) || []) : ((typeof FIGS !== "undefined" && FIGS[id]) || []);
+const credit = f => `그림: ${f.artist ? esc(f.artist) + " · " : ""}<a href="${esc(f.licurl || f.page)}" target="_blank" rel="noopener">${esc(f.lic)}</a> · <a href="${esc(f.page)}" target="_blank" rel="noopener">Wikimedia Commons</a>`;
+const figCard = (k, id, f, i) => `<figure><button class="fimg" data-fig="${k}|${id}|${i}" aria-label="그림 크게 보기: ${esc(f.cap)}"><img src="${f.f}" width="${f.w}" height="${f.h}" loading="lazy" decoding="async" alt="${esc(f.cap)}"></button><figcaption>${esc(f.cap)}<span class="fsrc">${k === "o" ? credit(f) : "강의안 " + esc(f.src)}</span></figcaption></figure>`;
+function figsHTML(id) {
+  const op = figList("o", id), sl = figList("s", id);
+  if (!op.length && !sl.length) return "";
+  let h = `<section class="figs"><h3>그림으로 이해하기 <span class="muted">누르면 크게 보기</span></h3>`;
+  if (op.length) h += `<div class="fgrid">${op.map((f, i) => figCard("o", id, f, i)).join("")}</div>`;
+  if (sl.length) {
+    h += `<div class="sref"><h4>강의안에서 함께 볼 그림</h4><ul>${sl.map(f => `<li><b>${esc(f.src)}</b><span>${esc(f.cap)}</span></li>`).join("")}</ul></div>`;
+    if (slideOn()) h += `<details class="slocal"><summary>강의 슬라이드 그림 ${sl.length}개 펼치기 <span class="muted">이 기기에만 있는 파일</span></summary><div class="fgrid">${sl.map((f, i) => figCard("s", id, f, i)).join("")}</div></details>`;
+  }
+  return h + `</section>`;
+}
+const FV = {k: "o", id: "", i: 0};
+function showFig() {
+  const fs = figList(FV.k, FV.id), f = fs[FV.i], dlg = $("#figdlg");
+  $("#figImg").src = f.f; $("#figImg").alt = f.cap; $("#figImg").width = f.w; $("#figImg").height = f.h;
+  $("#figCap").innerHTML = `${esc(f.cap)}<span class="fsrc">${FV.k === "o" ? credit(f) : "강의안 " + esc(f.src)} · ${FV.i + 1}/${fs.length}</span>`;
+  $("#figPrev").disabled = FV.i === 0; $("#figNext").disabled = FV.i === fs.length - 1;
+  if (!dlg.open) dlg.showModal();
+}
+function stepFig(d) { const n = FV.i + d; if (n >= 0 && n < figList(FV.k, FV.id).length) { FV.i = n; showFig(); } }
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-fig]");
+  if (b) { const [k, id, i] = b.dataset.fig.split("|"); Object.assign(FV, {k, id, i: +i}); showFig(); return; }
+  const dlg = $("#figdlg");
+  if (!dlg || !dlg.open) return;
+  if (e.target.closest("#figPrev")) stepFig(-1);
+  else if (e.target.closest("#figNext")) stepFig(1);
+  else if (e.target.closest("#figClose") || e.target === dlg) dlg.close();
+});
+document.addEventListener("keydown", e => {
+  const dlg = $("#figdlg");
+  if (!dlg || !dlg.open) return;
+  if (e.key === "ArrowLeft") { e.preventDefault(); stepFig(-1); }
+  else if (e.key === "ArrowRight") { e.preventDefault(); stepFig(1); }
+});
 
 /* ============ CARDS (definition flashcards) ============ */
 const CBY = {}; CARDS.forEach(c => { c.ch = SEC[c.sec].ch; CBY[c.id] = c; });
