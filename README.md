@@ -2,7 +2,14 @@
 
 Introduction to Genomics and Lab 기말(12/14) 대비용 정적 웹앱. 서버·빌드 없이 브라우저에서 바로 동작하며, 기록은 브라우저 localStorage(`gnt.v1`)에 저장됩니다.
 
-## 실행
+**바로 열기:** https://ywnoh-723.github.io/genomics-tutor/
+
+휴대폰: Android Chrome 메뉴 → "앱 설치", iPhone Safari 공유 → "홈 화면에 추가". 설치 후 오프라인 사용 가능.
+학습 기록은 기기(브라우저)마다 저장됩니다. 기기를 옮길 때는 오답 노트 탭의 '기록 백업' / '기록 복원'을 쓰세요.
+
+## 로컬 실행
+
+강의 슬라이드 그림(`figs/`)은 이 방법으로 열 때만 보입니다.
 
 ```powershell
 python -m http.server 8766 --directory genomics-tutor
