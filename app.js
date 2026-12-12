@@ -244,17 +244,19 @@ function renderStudy() {
    FIGS (figs.js): which lecture-slide figures to look at (page + caption). The slide crops themselves (figs/)
    are local-only and appear only when figs-local.js sets SLIDE_IMG. */
 const slideOn = () => typeof SLIDE_IMG !== "undefined" && SLIDE_IMG;
-const figList = (k, id) => k === "o" ? ((typeof OPENFIGS !== "undefined" && OPENFIGS[id]) || []) : ((typeof FIGS !== "undefined" && FIGS[id]) || []);
+const allFigs = id => (typeof FIGS !== "undefined" && FIGS[id]) || [];
+const figList = (k, id) => k === "o" ? ((typeof OPENFIGS !== "undefined" && OPENFIGS[id]) || []) : k === "t" ? allFigs(id).filter(f => f.tb) : allFigs(id).filter(f => !f.tb);
 const credit = f => `그림: ${f.artist ? esc(f.artist) + " · " : ""}<a href="${esc(f.licurl || f.page)}" target="_blank" rel="noopener">${esc(f.lic)}</a> · <a href="${esc(f.page)}" target="_blank" rel="noopener">Wikimedia Commons</a>`;
-const figCard = (k, id, f, i) => `<figure><button class="fimg" data-fig="${k}|${id}|${i}" aria-label="그림 크게 보기: ${esc(f.cap)}"><img src="${f.f}" width="${f.w}" height="${f.h}" loading="lazy" decoding="async" alt="${esc(f.cap)}"></button><figcaption>${esc(f.cap)}<span class="fsrc">${k === "o" ? credit(f) : "강의안 " + esc(f.src)}</span></figcaption></figure>`;
+const srcLine = (k, f) => k === "o" ? credit(f) : k === "t" ? `교과서 그림${f.book ? ": " + esc(f.book) : ""} · 강의안 ${esc(f.src)}` : "강의안 " + esc(f.src);
+const figCard = (k, id, f, i) => `<figure><button class="fimg" data-fig="${k}|${id}|${i}" aria-label="그림 크게 보기: ${esc(f.cap)}"><img src="${f.f}" width="${f.w}" height="${f.h}" loading="lazy" decoding="async" alt="${esc(f.cap)}"></button><figcaption>${esc(f.cap)}<span class="fsrc">${srcLine(k, f)}</span></figcaption></figure>`;
 function figsHTML(id) {
-  const op = figList("o", id), sl = figList("s", id);
-  if (!op.length && !sl.length) return "";
+  const tb = figList("t", id), op = figList("o", id), sl = figList("s", id), all = allFigs(id);
+  if (!tb.length && !op.length && !all.length) return "";
   let h = `<section class="figs"><h3>그림으로 이해하기 <span class="muted">누르면 크게 보기</span></h3>`;
-  if (op.length) h += `<div class="fgrid">${op.map((f, i) => figCard("o", id, f, i)).join("")}</div>`;
+  if (tb.length || op.length) h += `<div class="fgrid">${tb.map((f, i) => figCard("t", id, f, i)).join("")}${op.map((f, i) => figCard("o", id, f, i)).join("")}</div>`;
+  if (all.length) h += `<div class="sref"><h4>강의안에서 함께 볼 그림</h4><ul>${all.map(f => `<li><b>${esc(f.src)}</b><span>${esc(f.cap)}${f.tb ? " <em>(위 교과서 그림)</em>" : ""}</span></li>`).join("")}</ul></div>`;
   if (sl.length) {
-    h += `<div class="sref"><h4>강의안에서 함께 볼 그림</h4><ul>${sl.map(f => `<li><b>${esc(f.src)}</b><span>${esc(f.cap)}</span></li>`).join("")}</ul></div>`;
-    if (slideOn()) h += `<details class="slocal"><summary>강의 슬라이드 그림 ${sl.length}개 펼치기 <span class="muted">이 기기에만 있는 파일</span></summary><div class="fgrid">${sl.map((f, i) => figCard("s", id, f, i)).join("")}</div></details>`;
+    if (slideOn()) h += `<details class="slocal"><summary>논문·웹 출처 슬라이드 그림 ${sl.length}개 펼치기 <span class="muted">이 기기에만 있는 파일</span></summary><div class="fgrid">${sl.map((f, i) => figCard("s", id, f, i)).join("")}</div></details>`;
   }
   return h + `</section>`;
 }
@@ -262,7 +264,7 @@ const FV = {k: "o", id: "", i: 0};
 function showFig() {
   const fs = figList(FV.k, FV.id), f = fs[FV.i], dlg = $("#figdlg");
   $("#figImg").src = f.f; $("#figImg").alt = f.cap; $("#figImg").width = f.w; $("#figImg").height = f.h;
-  $("#figCap").innerHTML = `${esc(f.cap)}<span class="fsrc">${FV.k === "o" ? credit(f) : "강의안 " + esc(f.src)} · ${FV.i + 1}/${fs.length}</span>`;
+  $("#figCap").innerHTML = `${esc(f.cap)}<span class="fsrc">${srcLine(FV.k, f)} · ${FV.i + 1}/${fs.length}</span>`;
   $("#figPrev").disabled = FV.i === 0; $("#figNext").disabled = FV.i === fs.length - 1;
   if (!dlg.open) dlg.showModal();
 }

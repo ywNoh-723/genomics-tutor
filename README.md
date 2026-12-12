@@ -9,7 +9,7 @@ Introduction to Genomics and Lab 기말(12/14) 대비용 정적 웹앱. 서버·
 
 ## 로컬 실행
 
-강의 슬라이드 그림(`figs/`)은 이 방법으로 열 때만 보입니다.
+논문·웹 출처 슬라이드 그림(`figs/`)은 이 방법으로 열 때만 보입니다.
 
 ```powershell
 python -m http.server 8766 --directory genomics-tutor
@@ -22,7 +22,7 @@ python -m http.server 8766 --directory genomics-tutor
 | 탭 | 내용 |
 |---|---|
 | 전체 지도 | 8개 강의(W9, W10, W11, W12, W13, W14-1, W14-2, W15)와 43개 섹션을 잇는 39개 연결(코드 다이어그램), 추천 학습 경로 6개 |
-| 단원 학습 | 섹션별 요약·흐름·핵심 포인트·비교표·공개 라이선스 그림(누르면 크게 보기)·강의안에서 함께 볼 그림 목록·시험 포인트·서술형 대비, 다른 단원과의 연결 |
+| 단원 학습 | 섹션별 요약·흐름·핵심 포인트·비교표·교과서 그림 90개와 공개 라이선스 그림 84개(누르면 크게 보기)·강의안에서 함께 볼 그림 목록·시험 포인트·서술형 대비, 다른 단원과의 연결 |
 | 암기 카드 | 164장. 용어↔정의 양방향, ★출제 예상·아직 모름 필터. 키보드: Space 뒤집기, 1 모름, 2 알아요 |
 | 퀴즈 | 222문제(정리 노트 객관식 84 + 추가 138). 연습·모의고사·오답만 모드, 단원별 정답률 |
 | 오답 노트 | 틀린 문제 모아보기, Word(.docx)·텍스트 내보내기, 단원 요약 노트 Word 저장, 기록 백업·복원 |
@@ -31,8 +31,9 @@ python -m http.server 8766 --directory genomics-tutor
 
 - `content.js`, `content2.js`: 단원(`CH`), 섹션(`SECS`), 연결(`LINKS`), 경로(`PATHS`)
 - `open.js`, `open/`: Wikimedia Commons의 공개 라이선스 그림(CC0·퍼블릭 도메인·CC BY·CC BY-SA). 그림마다 작성자·라이선스·원본 페이지를 표시
-- `figs.js`: 섹션별로 강의안의 어느 슬라이드(주차·페이지) 그림을 함께 보면 좋은지 적은 목록
-- `figs/`, `figs-local.js`: 강의 슬라이드에서 잘라낸 그림. 저작권 때문에 **git에 올리지 않으며**(.gitignore) 이 컴퓨터에서 로컬로 열 때만 보임. `tools/figs/`의 `figlist.py`·`crop.py`로 다시 만들 수 있음
+- `figs.js`: 섹션별로 강의안의 어느 슬라이드(주차·페이지) 그림을 함께 보면 좋은지 적은 목록. AI 생성으로 보이는 슬라이드는 뺐음
+- `tb/`: 강의안에 실린 교과서 그림(주로 Brown, *Genomes 4*; Alberts et al., *Molecular Biology of the Cell 6e*)을 잘라낸 것. 공개 사이트에 표시
+- `figs/`, `figs-local.js`: 논문·웹 출처 슬라이드 그림. **git에 올리지 않으며**(.gitignore) 이 컴퓨터에서 로컬로 열 때만 보임. `tools/figs/`의 `figlist.py`·`crop.py`로 다시 만들 수 있음
 - `cards.js`, `quiz.js`: `tools/build_data.py`가 생성. 직접 고치지 말고 스크립트를 고친 뒤 다시 실행
 - `app.js`, `styles.css`, `index.html`: 화면
 - `sw.js`: 오프라인 캐시. 배포 파일이 바뀌면 `VERSION`을 올릴 것
